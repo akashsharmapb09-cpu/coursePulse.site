@@ -140,3 +140,42 @@ html.has-scroll-motion .cp-home .cp-step:nth-child(3){transition-delay:220ms}
  .cp-home*,.cp-home*::before,.cp-home*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  html.has-scroll-motion .cp-home [data-reveal]{opacity:1;transform:none}
 }
+
+
+/* Mobile menu styling for the warm CoursePulse landing-page palette. */
+@media(max-width:900px) {
+  .cp-home .public-mobile-menu-trigger {
+    border-color: var(--cp-line-strong);
+    color: var(--cp-accent);
+    background: #fff;
+  }
+  .cp-home .public-mobile-menu-trigger:hover {
+    border-color: var(--cp-accent);
+    background: var(--cp-paper-warm);
+  }
+  .cp-home .public-mobile-menu-panel {
+    border-color: var(--cp-line);
+    background: var(--cp-paper);
+    box-shadow: 0 22px 60px rgba(79,44,31,.17);
+  }
+  .cp-home .public-mobile-menu-panel nav a,
+  .cp-home .public-mobile-menu-actions a {
+    color: var(--cp-ink-soft);
+  }
+  .cp-home .public-mobile-menu-panel nav a:hover,
+  .cp-home .public-mobile-menu-actions a:hover {
+    background: var(--cp-accent-pale);
+    color: var(--cp-accent-deep);
+  }
+  .cp-home .public-mobile-menu-actions {
+    border-color: var(--cp-line);
+  }
+  .cp-home .public-mobile-menu-actions a:last-child {
+    color: #fff;
+    background: var(--cp-accent);
+  }
+  .cp-home .public-mobile-menu-actions a:last-child:hover {
+    color: #fff;
+    background: var(--cp-accent-deep);
+  }
+}
