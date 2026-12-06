@@ -1,7 +1,7 @@
 'use client';
 import { ChangeEvent, FormEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Activity, ArrowUp, ArrowDown, Bell, History, ArrowDownToLine, BookOpen, ChevronDown, CircleHelp, FileBarChart, FilePlus2, GraduationCap, ImagePlus, LayoutDashboard, LogOut, Plus, Pencil, ShieldCheck, Users, X, Search } from 'lucide-react';
+import { Activity, ArrowUp, ArrowDown, Bell, History, ArrowDownToLine, BookOpen, ChevronDown, CircleHelp, FileBarChart, FilePlus2, GraduationCap, ImagePlus, LayoutDashboard, LogOut, Plus, Pencil, ShieldCheck, Users, X, Search, Lock, Unlock } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { HeadIntelligence } from '@/components/head-intelligence';
 import { NotificationBell, TeacherInbox } from '@/components/teacher-inbox';
@@ -504,7 +504,29 @@ export function Dashboard({ profile }: { profile: Profile }) {
 function toLocalDateTime(value:string){const date=new Date(value);date.setMinutes(date.getMinutes()-date.getTimezoneOffset());return date.toISOString().slice(0,16);}
 function Metric({icon,label,value,hint}:{icon:React.ReactNode;label:string;value:React.ReactNode;hint:string}){return <article className="metric-card"><div className="metric-icon">{icon}</div><span>{label}</span><strong>{value}</strong><small>{hint}</small></article>}
 function CourseList({courses,role,loading,onFeedback,onEdit,onStatus}:{courses:Course[];role:string;loading:boolean;onFeedback:(id:string)=>void;onEdit:(course:Course)=>void;onStatus:(course:Course)=>void}){if(loading)return <div className="loading-panel">Loading courses…</div>;if(!courses.length)return <Empty icon={<BookOpen/>} title="No courses yet" text={role==='STUDENT'?'Published courses will appear here.':'Create your first course to get started.'}/>;return <div className="course-grid">{courses.map(c=><article className="course-card" key={c.id}><div className="course-art"><span className="course-art-mark"><GraduationCap size={25}/></span><span className={`status-badge ${c.status.toLowerCase()}`}>{c.status.toLowerCase()}</span></div><div className="course-card-body"><div className="flex flex-wrap items-center gap-2">{c.course_code&&<span className="role-chip">{c.course_code}</span>}<h4>{c.title}</h4></div><p>{c.description||'No course description yet.'}</p>{role==='STUDENT'&&<div className="course-meta"><small>Instructor: {c.instructors?.length?c.instructors.join(', '):c.instructor?.full_name||c.instructor?.email||'Not assigned'}</small><small>Department: {c.department?.name||'Not assigned'}</small><small>Semester: {c.semester?.name||'Not assigned'}</small></div>}<div className="course-footer"><small>Added {new Date(c.created_at).toLocaleDateString()}</small>{role!=='STUDENT'&&<div className="flex flex-wrap gap-2"><button className="mini-action" onClick={()=>onFeedback(c.id)}><Plus size={14}/> Feedback</button><button className="mini-action" onClick={()=>onEdit(c)}><Pencil size={13}/> Edit</button><button className="mini-action" onClick={()=>onStatus(c)}>{c.status==='ARCHIVED'?'Republish':'Archive'}</button></div>}</div></div></article>)}</div>}
-function FeedbackList({feedback,role,onRespond,onToggle,onEdit,onVersions}:{feedback:Feedback[];role:string;onRespond:(f:Feedback)=>void;onToggle:(f:Feedback)=>void;onEdit:(f:Feedback)=>void;onVersions:(f:Feedback)=>void}){if(!feedback.length)return <Empty icon={<FilePlus2/>} title="Nothing here yet" text="When feedback forms are created, they will appear here."/>;return <div className="feedback-list">{feedback.map(f=>{const expired=Boolean(f.due_at&&new Date(f.due_at).getTime()<=Date.now());return <article className="feedback-row" key={f.id}><div className="feedback-icon"><FilePlus2 size={18}/></div><div className="feedback-copy"><b>{f.title}</b><span>{f.description||'Feedback form'} · {new Date(f.created_at).toLocaleDateString()}{f.due_at?` · Due ${new Date(f.due_at).toLocaleString()}`:''}</span></div><span className={`status-badge ${f.submitted?'published':f.is_open?'published':'archived'}`}>{f.submitted?'completed':expired?'expired':f.is_open?'open':'closed'}</span>{role==='STUDENT'&&f.is_open&&!f.submitted&&!expired&&<button className="button subtle compact" onClick={()=>onRespond(f)}>Respond <ArrowDownToLine size={14}/></button>}{role!=='STUDENT'&&<><button className="button subtle compact" onClick={()=>onEdit(f)}><Pencil size={13}/> Edit</button><button className="button subtle compact" onClick={()=>onVersions(f)}>Versions</button><button className="button subtle compact" onClick={()=>onToggle(f)}>{f.is_open?'Close form':'Reopen form'}</button></>}</article>})}</div>}
+function FeedbackList({feedback,role,onRespond,onToggle,onEdit,onVersions}:{feedback:Feedback[];role:string;onRespond:(f:Feedback)=>void;onToggle:(f:Feedback)=>void;onEdit:(f:Feedback)=>void;onVersions:(f:Feedback)=>void}){
+  if(!feedback.length)return <Empty icon={<FilePlus2/>} title="Nothing here yet" text="When feedback forms are created, they will appear here."/>;
+  return <div className="feedback-list feedback-library-list">{feedback.map(f=>{
+    const expired=Boolean(f.due_at&&new Date(f.due_at).getTime()<=Date.now());
+    const status=f.submitted?'completed':expired?'expired':f.is_open?'open':'closed';
+    return <article className="feedback-row feedback-library-row" key={f.id}>
+      <div className="feedback-icon"><FilePlus2 size={18}/></div>
+      <div className="feedback-copy">
+        <b>{f.title}</b>
+        <span>{f.description||'Feedback form'} · {new Date(f.created_at).toLocaleDateString()}{f.due_at?' · Due '+new Date(f.due_at).toLocaleString():''}</span>
+      </div>
+      <div className="feedback-row-actions">
+        <span className={'status-badge '+(f.submitted?'published':f.is_open?'published':'archived')}>{status}</span>
+        {role==='STUDENT'&&f.is_open&&!f.submitted&&!expired&&<button type="button" className="button subtle compact" aria-label={'Respond to '+f.title} title="Respond" onClick={()=>onRespond(f)}><ArrowDownToLine size={14}/><span className="sr-only">Respond</span></button>}
+        {role!=='STUDENT'&&<>
+          <button type="button" className="button subtle compact" aria-label={'Edit '+f.title} title="Edit form" onClick={()=>onEdit(f)}><Pencil size={13}/><span className="sr-only">Edit</span></button>
+          <button type="button" className="button subtle compact" aria-label={'View versions of '+f.title} title="Version history" onClick={()=>onVersions(f)}><History size={14}/><span className="sr-only">Versions</span></button>
+          <button type="button" className="button subtle compact" aria-label={(f.is_open?'Close ':'Reopen ')+f.title} title={f.is_open?'Close form':'Reopen form'} onClick={()=>onToggle(f)}>{f.is_open?<Lock size={13}/>:<Unlock size={13}/>}<span className="sr-only">{f.is_open?'Close form':'Reopen form'}</span></button>
+        </>}
+      </div>
+    </article>;
+  })}</div>;
+}
 function Empty({icon,title,text}:{icon:React.ReactNode;title:string;text:string}){return <div className="empty-state"><div>{icon}</div><h4>{title}</h4><p>{text}</p></div>}
 function Modal({title,children,onClose}:{title:string;children:React.ReactNode;onClose:()=>void}){
   const headingId=useId();
