@@ -1405,3 +1405,18 @@ html, body { max-width: 100%; overflow-x: clip; }
   .side-nav button { padding-inline: 8px; }
   .top-actions { gap: 6px; }
 }
+
+
+/* Responsive course comparison cards and tables */
+@media (max-width: 760px) {
+  .comparison-panel, .course-report-summary, .analytics-filters { min-width: 0; }
+  .analytics-filters { grid-template-columns: minmax(0,1fr); }
+  .analytics-filters > * { min-width: 0; width: 100%; }
+  .comparison-grid { grid-template-columns: minmax(0,1fr); }
+  .comparison-panel { overflow: hidden; }
+}
+@media (max-width: 520px) {
+  .course-comparison-card, .course-report-summary-card { min-width: 0; }
+  .course-analytics-chart-card { min-width: 0; overflow: hidden; }
+  .course-report-summary-grid { grid-template-columns: minmax(0,1fr); }
+}
