@@ -25,8 +25,8 @@ export function ScrollMotion() {
         observer.unobserve(target);
       });
     }, {
-      threshold: 0.14,
-      rootMargin: '0px 0px -48px 0px'
+      threshold: 0.01,
+      rootMargin: '0px 0px 120px 0px'
     });
 
     targets.forEach((target) => observer.observe(target));
