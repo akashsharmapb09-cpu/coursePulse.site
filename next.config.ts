@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   outputFileTracingRoot: path.resolve(__dirname),
+  // PDFKit reads its standard-font AFM metrics from disk at runtime. Keep the
+  // package external so its __dirname resolves inside node_modules, then
+  // explicitly include those dynamically-read assets in this route's trace.
+  serverExternalPackages: ['pdfkit'],
+  outputFileTracingIncludes: {
+    '/api/exports/[format]': ['./node_modules/pdfkit/lib/font/data/*.afm'],
+  },
   experimental: { optimizePackageImports: ['lucide-react'] },
   async headers() {
     return [{
