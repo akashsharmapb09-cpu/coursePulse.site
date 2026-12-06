@@ -12,7 +12,7 @@ export default function AboutPage() {
   return <PublicPage eyebrow="About CoursePulse" title="A course-feedback workspace for students and teachers." description="CoursePulse gives students a place to submit feedback for their courses and gives teachers tools to manage forms and review course-level results.">
     <section>
       <h2>What students use it for</h2>
-      <p>Students sign in with their username and password to see published courses for which they are enrolled. They can open eligible feedback forms, answer the questions and submit each form once while it is open. The workspace shows which forms are pending and which have been submitted.</p>
+      <p>Students register with their full name, choose a unique username, select their programme and create a password. After signing in, they see published courses for which they are enrolled. They can open eligible feedback forms, answer the questions and submit each form once while it is open. The workspace shows which forms are pending and which have been submitted.</p>
     </section>
     <section>
       <h2>What teachers use it for</h2>

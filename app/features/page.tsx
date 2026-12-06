@@ -37,8 +37,8 @@ const features = [
   },
   {
     icon: ShieldCheck,
-    title: 'Privacy controls',
-    text: 'Feedback answers are kept separate from student sign-in details. Question groups and rating bins with fewer than five responses are hidden from reports.'
+    title: 'Student-only accounts and role boundaries',
+    text: 'Public registration creates Student accounts with a username, password and programme. Teacher access is provisioned separately, and server-side checks protect assigned courses and reports.'
   }
 ];
 
