@@ -111,7 +111,7 @@ export function Dashboard({ profile }: { profile: Profile }) {
     finally { setLoading(false); }
   }
   useEffect(() => { void load(); }, []);
-  useEffect(()=>{if(!canViewAnalytics)return;let active=true;fetch('/api/departments',{cache:'no-store'}).then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error??'Departments unavailable.');if(active)setAnalyticsDepartments(data.departments??[]);}).catch(error=>{if(active)setError(error instanceof Error?error.message:'Departments unavailable.');});return()=>{active=false;};},[profile.role]);
+  useEffect(()=>{if(profile.role==='STUDENT')return;let active=true;fetch('/api/departments',{cache:'no-store'}).then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error??'Departments unavailable.');if(active)setAnalyticsDepartments(data.departments??[]);}).catch(error=>{if(active)setError(error instanceof Error?error.message:'Departments unavailable.');});return()=>{active=false;};},[profile.role]);
   useEffect(() => {
     let active=true;
     const bucket=createClient().storage.from('avatars');
