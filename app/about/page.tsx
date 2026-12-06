@@ -4,29 +4,29 @@ import { PublicPage } from '@/components/public-site';
 
 export const metadata = createPublicPageMetadata({
   title: 'About CoursePulse',
-  description: 'Learn about CoursePulse, its Student and Teacher workspace, feedback workflow and privacy-protected reports.',
+  description: 'How students submit course feedback and how teachers review course reports in CoursePulse.',
   path: '/about'
 });
 
 export default function AboutPage() {
-  return <PublicPage eyebrow="About CoursePulse" title="Course feedback, with a clearer path from student voice to teaching insight." description="CoursePulse is a single-college workspace for eligible student feedback, course management and privacy-protected reporting.">
+  return <PublicPage eyebrow="About CoursePulse" title="A course-feedback workspace for students and teachers." description="CoursePulse gives students a place to submit feedback for their courses and gives teachers tools to manage forms and review course-level results.">
     <section>
-      <h2>Why CoursePulse exists</h2>
-      <p>CoursePulse gives a college workspace a structured way to collect course feedback and turn it into useful course-level summaries. Students see the courses and forms for which they are eligible. Teachers manage their assigned courses and use aggregate reports to understand feedback patterns.</p>
+      <h2>What students use it for</h2>
+      <p>Students sign in with their username and password to see published courses for which they are enrolled. They can open eligible feedback forms, answer the questions and submit each form once while it is open. The workspace shows which forms are pending and which have been submitted.</p>
     </section>
     <section>
-      <h2>Student and Teacher access</h2>
-      <p>Students create an account with their name, choose a unique username, a programme and a password. For Student registration, no email address or verification message is needed. Teacher access is provided through invitation. Teachers sign in with the credential provided for their account, which may be a demo username or registered college email.</p>
+      <h2>What teachers use it for</h2>
+      <p>Teachers receive access separately from Student registration. They manage the courses assigned to them, create feedback forms, organise questions and deadlines, and review aggregate course reports. Reports can be filtered, compared and exported when the available response count meets the reporting threshold.</p>
     </section>
     <section>
-      <h2>How feedback works</h2>
-      <p>Students can open forms attached to published courses in which they are enrolled, complete structured questions and submit eligible feedback once. Submission is handled by the application server and stored in the connected Supabase database. New answer records are kept separate from student sign-in details, while a private eligibility record supports course access and duplicate-submission prevention.</p>
+      <h2>How feedback is handled</h2>
+      <p>Feedback answers are stored separately from student sign-in details. A separate eligibility record is used to check access and prevent duplicate submissions. Teacher reports use aggregate results; question groups and rating bins with fewer than five responses are suppressed. Free-text answers are not included in ordinary reports.</p>
     </section>
     <section>
-      <h2>Teacher reports</h2>
-      <p>Teachers can manage their assigned courses and feedback forms, use question categories and deadlines, review filtered aggregate analytics, compare courses, and export reportable summaries. The reporting service does not return raw answer rows or free-text comments. Question groups and rating bins with fewer than five responses are suppressed.</p>
+      <h2>No generated feedback</h2>
+      <p>CoursePulse does not use generative AI to write student responses, invent ratings or create report summaries. Students submit their own feedback, and course ratings and reports are calculated from those submissions.</p>
     </section>
-    <p className="public-note">CoursePulse is a demonstration workspace, not an institution-approved student-record system or legal privacy certification. Do not include identifying or confidential information in free-text feedback.</p>
+    <p className="public-note">CoursePulse is a demonstration workspace, not an institution-approved student-record system or legal privacy certification. Do not include names, roll numbers, contact details or confidential information in feedback comments.</p>
     <p><Link className="inline-link" href="/signup">Create a student account</Link>, read the <Link className="inline-link" href="/privacy">Privacy Policy</Link>, or <Link className="inline-link" href="/cookies">review cookie information</Link>.</p>
   </PublicPage>;
 }

@@ -179,3 +179,84 @@ html.has-scroll-motion .cp-home .cp-step:nth-child(3){transition-delay:220ms}
     background: var(--cp-accent-deep);
   }
 }
+
+
+/* Keep the public landing page focused on the real workflow, not a mock dashboard. */
+.cp-home .cp-hero-copy > p {
+  max-width: 620px;
+  margin: 22px 0 0;
+  color: var(--cp-ink-soft);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.cp-home .cp-visual-wrap {
+  max-width: 590px;
+  perspective: none;
+}
+.cp-home .cp-visual-wrap::before,
+.cp-home .cp-visual-wrap::after,
+.cp-home .cp-back-slab,
+.cp-home .cp-floating-note {
+  display: none !important;
+}
+.cp-home .cp-visual-stage {
+  min-height: 0;
+  transform: none;
+  transform-style: flat;
+}
+.cp-home .cp-dashboard-card {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  min-height: 0;
+  padding: 26px;
+  border: 1px solid var(--cp-line);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(50, 32, 24, .07);
+  transform: none;
+  transform-style: flat;
+  animation: none;
+}
+.cp-home .cp-book-mark,
+.cp-home .cp-courses-panel,
+.cp-home .cp-workspace-grid,
+.cp-home .cp-dashboard-foot {
+  transform: none;
+}
+.cp-home .cp-courses-panel {
+  border-color: var(--cp-line);
+  border-radius: 13px;
+  background: #fff;
+}
+.cp-home .cp-course-row {
+  border-color: var(--cp-line);
+  border-radius: 9px;
+  box-shadow: none;
+}
+.cp-home .cp-workspace-tile {
+  border-color: var(--cp-line);
+  border-radius: 11px;
+  box-shadow: none;
+}
+.cp-home .cp-hero h1 {
+  max-width: 650px;
+}
+.cp-home .cp-step {
+  border-top-width: 1px;
+}
+@media (max-width: 560px) {
+  .cp-home .cp-visual-stage {
+    min-height: 0;
+  }
+  .cp-home .cp-dashboard-card {
+    top: auto;
+    left: auto;
+    width: 100%;
+    padding: 17px;
+  }
+  .cp-home .cp-hero-copy > p {
+    margin-top: 17px;
+    font-size: 13px;
+  }
+}
