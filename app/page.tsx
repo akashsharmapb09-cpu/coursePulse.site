@@ -1,40 +1,107 @@
 import Link from 'next/link';
 import { PublicFooter, PublicHeader } from '@/components/public-site';
-import { ArrowRight, BarChart3, BookOpen, CheckCircle2, MessageSquareText, Star } from 'lucide-react';
+import { ArrowRight, BarChart3, BookOpen, CheckCircle2, MessageSquareText, ShieldCheck } from 'lucide-react';
 
 export const metadata = {
   title: 'CoursePulse | College course feedback',
-  description: 'CoursePulse is a single-college course feedback portal. Students sign up with a username; Teachers sign in with their college email and review privacy-protected feedback analytics.',
+  description: 'Students submit feedback for their enrolled courses. Teachers manage forms and review aggregate course reports.',
   alternates: { canonical: '/' }
 };
 
+const workflowItems = [
+  {
+    number: '01',
+    title: 'Check your courses',
+    description: 'See published courses linked to your student account.',
+    icon: BookOpen
+  },
+  {
+    number: '02',
+    title: 'Complete an open form',
+    description: 'Submit your answers before the feedback deadline.',
+    icon: MessageSquareText
+  },
+  {
+    number: '03',
+    title: 'Check your progress',
+    description: 'Keep track of pending and submitted forms.',
+    icon: CheckCircle2
+  }
+];
+
 export default function Home() {
-  return <main className="min-h-screen overflow-hidden bg-[#f6f3eb] text-[#20352a]">
-    <PublicHeader />
-    <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-10 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:pb-28 lg:pt-16">
-      <div>
-        <h1 className="mt-7 max-w-2xl text-5xl font-extrabold leading-[1.08] tracking-[-.055em] sm:text-6xl">Better courses begin with <span className="text-[#43805a]">honest feedback.</span></h1>
-        <p className="mt-6 max-w-xl text-lg leading-8 text-[#526158]">Students create accounts with a username and programme. Teachers sign in with their college email to manage assigned courses, view protected feedback analytics and improve teaching. Student responses stay anonymous.</p>
-        <div className="mt-9 flex flex-wrap items-center gap-3">
-          <Link href="/signup" className="inline-flex items-center gap-2 rounded-xl bg-[#245b3e] px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#1a442e] transition-colors">
-            Create student account <ArrowRight size={17}/>
-          </Link>
-          <Link href="/login" className="rounded-xl border border-[#d8e4da] bg-white px-6 py-3.5 text-sm font-semibold text-[#456052] hover:bg-[#f3f7f4] transition-colors">
-            Student / Teacher sign in
-          </Link>
-        </div>
-        <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-xs font-semibold text-[#526158]"><span className="inline-flex items-center gap-2"><CheckCircle2 size={15}/>Student accounts</span><span className="inline-flex items-center gap-2"><MessageSquareText size={15}/>Anonymous feedback</span><span className="inline-flex items-center gap-2"><BarChart3 size={15}/>Simple results</span></div>
-      </div>
-      <div className="relative mx-auto w-full max-w-xl"><div className="absolute -inset-8 rounded-[3rem] bg-[#e4f0e6] blur-2xl"/><div className="relative rounded-[2rem] border border-[#e0e9e1] bg-white p-6 shadow-[0_30px_90px_-35px_rgba(31,76,49,.25)] sm:p-8">
-        <div className="flex items-center justify-between border-b border-[#edf1ed] pb-5"><div><p className="text-xs font-bold uppercase tracking-widest text-[#526158]">Student workspace</p><h2 className="mt-1 text-xl font-extrabold">Your course profile</h2></div><span className="grid h-11 w-11 place-items-center rounded-xl bg-[#edf5ef] text-[#477956]"><BookOpen size={21}/></span></div>
-        <div className="mt-6 space-y-4"><div className="rounded-2xl bg-[#f7faf7] p-4"><p className="text-xs font-bold text-[#477956]">EXAMPLE PROGRAMMES</p><div aria-label="Example programmes shown in this static preview" className="pointer-events-none mt-3 grid grid-cols-2 select-none gap-2 text-sm font-bold"><span className="rounded-xl bg-white px-3 py-2">B.Tech</span><span className="rounded-xl bg-white px-3 py-2">M.Tech</span><span className="rounded-xl bg-white px-3 py-2">BBA</span><span className="rounded-xl bg-white px-3 py-2">B.Com</span></div><p className="mt-3 text-xs text-[#526158]">Other programmes are available in the registration form.</p></div>
-          <div aria-label="Example workspace features" className="pointer-events-none grid grid-cols-2 select-none gap-3"><div className="rounded-2xl border border-[#edf1ed] p-4"><MessageSquareText size={19} className="text-[#477956]"/><p className="mt-3 text-sm font-extrabold">Share feedback</p><p className="mt-1 text-xs leading-5 text-[#526158]">Give anonymous course ratings.</p></div><div className="rounded-2xl border border-[#edf1ed] p-4"><BarChart3 size={19} className="text-[#477956]"/><p className="mt-3 text-sm font-extrabold">View results</p><p className="mt-1 text-xs leading-5 text-[#526158]">See local course summaries.</p></div></div></div>
-        <p className="mt-5 text-center text-xs text-[#526158]">Your programme is saved with your student account.</p>
-      </div></div>
-    </section>
-    <section id="how-it-works" className="border-y border-[#e6eee7] bg-white py-20"><div className="mx-auto max-w-7xl px-6 lg:px-10"><div className="max-w-2xl"><span className="text-xs font-extrabold tracking-[.18em] text-[#3f6b4b]">HOW IT WORKS</span><h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">A simple student journey.</h2><p className="mt-4 leading-7 text-[#526158]">Choose the programme you study, create your account, and share course feedback.</p></div>
-      <div className="mt-12 grid gap-8 md:grid-cols-3"><article className="border-t-2 border-[#75a982] pt-5"><span className="text-xs font-extrabold text-[#477956]">01</span><h3 className="mt-4 text-lg font-extrabold">Create your account</h3><p className="mt-2 text-sm leading-6 text-[#64756a]">Enter your name, choose a username and select B.Tech, M.Tech, BBA, B.Com or another programme.</p></article><article className="border-t-2 border-[#75a982] pt-5"><span className="text-xs font-extrabold text-[#477956]">02</span><h3 className="mt-4 text-lg font-extrabold">Share feedback</h3><p className="mt-2 text-sm leading-6 text-[#64756a]">Sign in and rate teaching clarity, class pace, and learning resources anonymously.</p></article><article className="border-t-2 border-[#75a982] pt-5"><span className="text-xs font-extrabold text-[#477956]">03</span><h3 className="mt-4 text-lg font-extrabold">Review results</h3><p className="mt-2 text-sm leading-6 text-[#64756a]">Review the course summaries and export the demo responses saved in your browser.</p></article></div>
-    </div></section>
-    <PublicFooter />
-  </main>;
+  return (
+    <div className="cp-home">
+      <PublicHeader />
+      <main id="main-content">
+        <section className="cp-hero" aria-labelledby="cp-hero-title">
+          <div className="cp-hero-inner">
+            <div className="cp-hero-copy">
+              <h1 id="cp-hero-title">Course feedback for the courses <span>you take.</span></h1>
+              <p>Students register with a full name, a unique username, a programme such as B.Tech or B.Com, and a password. They submit feedback for published courses linked to their enrolment; Teachers manage forms and review aggregate reports for assigned courses.</p>
+              <div className="cp-hero-actions">
+                <Link href="/signup" className="cp-button cp-button-primary">Create student account <ArrowRight size={17} aria-hidden="true" /></Link>
+                <Link href="/login" className="cp-button cp-button-secondary">Student / Teacher sign in</Link>
+              </div>
+              <div className="cp-hero-points" aria-label="CoursePulse details">
+                <span><CheckCircle2 size={17} aria-hidden="true" />Student accounts</span>
+                <span><ShieldCheck size={17} aria-hidden="true" />Eligible forms only</span>
+                <span><BarChart3 size={17} aria-hidden="true" />Groups under five are hidden</span>
+              </div>
+            </div>
+
+            <div className="cp-visual-wrap" aria-label="Overview of the CoursePulse student workflow">
+              <div className="cp-visual-stage">
+                <div className="cp-dashboard-card">
+                  <div className="cp-dashboard-head">
+                    <div><span className="cp-micro-label">Student workspace</span><h2>Feedback, step by step</h2></div>
+                    <span className="cp-book-mark" aria-hidden="true"><BookOpen size={22} /></span>
+                  </div>
+                  <div className="cp-courses-panel">
+                    <div className="cp-courses-panel-head">
+                      <div><span className="cp-micro-label">CoursePulse workflow</span><strong>What happens after sign-in</strong></div>
+                      <span className="cp-preview-tag">Student process</span>
+                    </div>
+                    <div className="cp-course-list">
+                      {workflowItems.map(({ number, title, description, icon: Icon }) => (
+                        <div className="cp-course-row" key={number}>
+                          <div className="cp-course-main">
+                            <span className="cp-course-symbol" aria-hidden="true"><Icon size={16} /></span>
+                            <span className="cp-course-copy"><b>{title}</b><small>{description}</small></span>
+                          </div>
+                          <span className="cp-course-status">{number}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="cp-courses-foot"><span>Student workspace</span><b>Course access is account-based</b></div>
+                  </div>
+                  <div className="cp-workspace-grid">
+                    <div className="cp-workspace-tile"><span className="cp-tile-icon" aria-hidden="true"><MessageSquareText size={16} /></span><b>Student submissions</b><p>Submit once for each eligible form while it is open.</p></div>
+                    <div className="cp-workspace-tile"><span className="cp-tile-icon" aria-hidden="true"><BarChart3 size={16} /></span><b>Teacher reports</b><p>Review course-level results for assigned courses.</p></div>
+                  </div>
+                  <p className="cp-dashboard-foot">Reports with fewer than five responses are not displayed.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="cp-how" id="how-it-works" aria-labelledby="cp-how-title">
+          <div className="cp-section-inner">
+            <div className="cp-section-heading">
+              <span className="cp-eyebrow">How it works</span>
+              <h2 id="cp-how-title">A clear process for students and teachers.</h2>
+              <p>Course access is based on enrolment. Feedback forms are available only while they are open.</p>
+            </div>
+            <div className="cp-steps">
+              <article className="cp-step"><span className="cp-step-number">01</span><h3>Open your course list</h3><p>Sign in to see published courses linked to your student account.</p></article>
+              <article className="cp-step"><span className="cp-step-number">02</span><h3>Submit an open form</h3><p>Answer the questions before the deadline. Each eligible form can be submitted once.</p></article>
+              <article className="cp-step"><span className="cp-step-number">03</span><h3>Review course reports</h3><p>Teachers review aggregate results for their courses. Groups with fewer than five responses are hidden.</p></article>
+            </div>
+          </div>
+        </section>
+      </main>
+      <PublicFooter />
+    </div>
+  );
 }
