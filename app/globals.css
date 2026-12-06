@@ -1423,7 +1423,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 /* Mobile dashboard refinements: keep controls visible without changing desktop layout. */
 .feedback-row-actions {
-  display: flex;
+  display: contents;
   flex: 0 0 auto;
   align-items: center;
   justify-content: flex-end;
@@ -1449,6 +1449,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   .feedback-library-row .feedback-icon { align-self: flex-start; }
   .feedback-library-row .feedback-copy { flex: 1 1 calc(100% - 55px); padding-top: 1px; }
   .feedback-row-actions {
+    display: flex;
     flex: 1 1 100%;
     margin-left: 47px;
     justify-content: flex-start;
