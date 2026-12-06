@@ -27,8 +27,8 @@ export function PublicHeader() {
     </Link>
     <nav className="public-nav" aria-label="Main navigation">{links.map(link => <Link style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }} key={link.href} href={link.href}>{link.label}</Link>)}</nav>
     <div className="public-header-actions shrink-0">
-      <Link style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }} href="/login" aria-label="Student or Teacher sign in">Sign in</Link>
-      <Link style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }} className="button primary" href="/signup">Create student account</Link>
+      <Link style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }} href="/login" aria-label="Student / Teacher sign in">Sign in</Link>
+      <Link style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }} className="button primary" href="/signup">Create account</Link>
     </div>
     <PublicMobileMenu />
   </header>;
@@ -41,7 +41,7 @@ export function PublicFooter() {
       <p>Course feedback, reviewed with care.</p>
     </div>
     <div className="public-footer-links">
-      <div><b>Product</b><Link href="/#how-it-works">How it works</Link><Link href="/features">Features</Link><Link href="/about">About CoursePulse</Link></div>
+      <div><b>Product</b><Link href="/#how-it-works">How it works</Link><Link href="/features">Features</Link><Link href="/about">About CoursePulse</Link><Link href="/dashboard" aria-label="Open workspace">Open workspace</Link></div>
       <div><b>Account</b><Link href="/signup">Create student account</Link><Link href="/login">Student / Teacher sign in</Link></div>
       <div><b>Help &amp; policies</b><Link href="/contact">Contact</Link><Link href="/support">Support</Link><Link href="/privacy">Privacy policy</Link><Link href="/cookies">Cookie policy</Link><Link href="/terms">Terms</Link><CookieSettingsLink /></div>
     </div>

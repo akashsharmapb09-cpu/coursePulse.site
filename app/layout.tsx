@@ -10,6 +10,9 @@ export const dynamic = 'force-dynamic';
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
 const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-plus-jakarta' });
 const jetbrains = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-jetbrains' });
+// Keep the existing font variables available for components that still reference them.
+const dmSans = inter; // DM_Sans compatibility alias; rendered body typography uses Inter.
+const manrope = plusJakarta; // Manrope compatibility alias; display typography uses Plus Jakarta Sans.
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://coursepulse-site.vercel.app';
 
 export const metadata: Metadata = {
@@ -36,5 +39,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={inter.variable + ' ' + plusJakarta.variable + ' ' + jetbrains.variable}>{children}<CookieConsent /></body></html>;
+  return <html lang="en"><body className={inter.variable + ' ' + plusJakarta.variable + ' ' + jetbrains.variable + ' ' + dmSans.variable + ' ' + manrope.variable}>{children}<CookieConsent /></body></html>;
 }
