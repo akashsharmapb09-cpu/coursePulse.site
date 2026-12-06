@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import ExcelJS from 'exceljs';
+import PDFDocument from 'pdfkit';
 import { csvCell, spreadsheetSafeText, toCsv, aggregateExportRows, summarizeCourseReports, type AggregateRow } from '../lib/exports';
 
 const exportRoute = readFileSync(resolve(process.cwd(), 'app/api/exports/[format]/route.ts'), 'utf8');
 const rateMigration = readFileSync(resolve(process.cwd(), 'supabase/migrations/20261102051456_coursepulse_report_rate_limits.sql'), 'utf8');
+const nextConfig = readFileSync(resolve(process.cwd(), 'next.config.ts'), 'utf8');
 
 const sample: AggregateRow = {
   course_id: 'c1', course_title: 'Physics', feedback_id: 'f1', feedback_title: 'Module pulse',
@@ -45,6 +47,30 @@ describe('aggregate exports', () => {
     const bytes = Buffer.from(await workbook.xlsx.writeBuffer());
     expect(bytes.subarray(0, 2).toString()).toBe('PK');
     expect(bytes.length).toBeGreaterThan(100);
+  });
+});
+
+describe('PDF export runtime fonts', () => {
+  it('externalizes PDFKit and includes its dynamically-read AFM files in the export route trace', () => {
+    expect(nextConfig).toContain("serverExternalPackages: ['pdfkit']");
+    expect(nextConfig).toContain("'/api/exports/[format]'");
+    expect(nextConfig).toContain("'./node_modules/pdfkit/lib/font/data/*.afm'");
+  });
+
+  it('renders a PDF with both standard font faces used by the report', async () => {
+    const chunks: Buffer[] = [];
+    const pdf = await new Promise<Buffer>((resolve, reject) => {
+      const doc = new PDFDocument({ size: 'A4' });
+      doc.on('data', chunk => chunks.push(Buffer.from(chunk)));
+      doc.on('end', () => resolve(Buffer.concat(chunks)));
+      doc.on('error', reject);
+      doc.font('Helvetica-Bold').fontSize(16).text('CoursePulse PDF export smoke test');
+      doc.font('Helvetica').fontSize(9).text('Standard font metric files are available.');
+      doc.end();
+    });
+
+    expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+    expect(pdf.length).toBeGreaterThan(500);
   });
 });
 
