@@ -2,6 +2,7 @@ import { CookieSettingsLink } from '@/components/cookie-consent';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Activity, LayoutDashboard } from 'lucide-react';
+import { PublicMobileMenu } from '@/components/public-mobile-menu';
 
 const links = [
   { href: '/#how-it-works', label: 'How it works' },
@@ -48,6 +49,7 @@ export function PublicHeader() {
         <LayoutDashboard size={17} aria-hidden="true"/>
       </Link>
     </div>
+    <PublicMobileMenu />
   </header>;
 }
 
