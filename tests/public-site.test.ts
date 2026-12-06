@@ -24,6 +24,10 @@ const terms = read('app/terms/page.tsx');
 const prisma = read('prisma/schema.prisma');
 const thankYou = read('app/feedback/thank-you/page.tsx');
 const responseRoute = read('app/api/responses/route.ts');
+const homeStyles = read('app/coursepulse-home.css');
+const globalStyles = read('app/globals.css');
+const scrollMotion = read('components/scroll-motion.tsx');
+
 
 describe('CoursePulse email-free student account experience', () => {
   it('confirms server-side anonymous feedback storage on the thank-you page', () => {
@@ -161,5 +165,36 @@ describe('CoursePulse email-free student account experience', () => {
     expect(consent).not.toContain('saves demo feedback');
     expect(cookies).toContain('It is not a feedback-answer store');
     expect(terms).toContain('Groups with fewer than five responses');
+  });
+});
+
+
+describe('public responsive layout polish', () => {
+  it('keeps the homepage preview card in normal flow without an overlapping floating badge', () => {
+    expect(home).not.toContain('cp-floating-note');
+    expect(homeStyles).toContain('.cp-dashboard-card');
+    expect(homeStyles).toContain('position: relative');
+    expect(homeStyles).toContain('height: auto');
+  });
+
+  it('shows all how-it-works steps immediately and triggers any remaining reveals early', () => {
+    expect(home).not.toContain('data-reveal');
+    expect(homeStyles).toContain('html.has-scroll-motion .cp-home #how-it-works .cp-step');
+    expect(homeStyles).toContain('opacity: 1 !important');
+    expect(scrollMotion).toContain('threshold: 0.01');
+    expect(scrollMotion).toContain("rootMargin: '0px 0px 120px 0px'");
+  });
+
+  it('uses natural signup scrolling and reserves space around the cookie control', () => {
+    expect(globalStyles).toContain('.auth-art-signup{position:relative;top:auto;height:auto;min-height:100vh;overflow:hidden');
+    expect(globalStyles).toContain('.auth-panel-signup{padding:36px 32px 200px}');
+    expect(globalStyles).toContain('.public-footer{width:min(1180px,calc(100% - 64px));margin:auto;padding:36px 0 112px');
+    expect(globalStyles).toContain('.auth-panel.auth-panel-signup { padding: 28px 22px 220px; }');
+  });
+
+  it('uses the same green accent on the homepage as the rest of CoursePulse', () => {
+    expect(homeStyles).toContain('--cp-accent:#1c5949');
+    expect(homeStyles).toContain('--cp-accent-deep:#164b3d');
+    expect(homeStyles).not.toContain('#b9412e');
   });
 });
