@@ -1420,3 +1420,101 @@ html, body { max-width: 100%; overflow-x: clip; }
   .course-analytics-chart-card { min-width: 0; overflow: hidden; }
   .course-report-summary-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Mobile dashboard refinements: keep controls visible without changing desktop layout. */
+.feedback-row-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .side-nav {
+    max-width: 100%;
+    padding-bottom: 8px;
+    scroll-padding-inline: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #91ad9b #edf4ef;
+  }
+  .side-nav::-webkit-scrollbar { display: block; height: 4px; }
+  .side-nav::-webkit-scrollbar-track { border-radius: 99px; background: #edf4ef; }
+  .side-nav::-webkit-scrollbar-thumb { border-radius: 99px; background: #91ad9b; }
+  .feedback-library-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .feedback-library-row .feedback-icon { align-self: flex-start; }
+  .feedback-library-row .feedback-copy { flex: 1 1 calc(100% - 55px); padding-top: 1px; }
+  .feedback-row-actions {
+    flex: 1 1 100%;
+    margin-left: 47px;
+    justify-content: flex-start;
+  }
+  .feedback-row-actions .status-badge { margin-right: 4px; }
+  .cookie-settings-trigger {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    display: flex;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    margin: 14px 12px 22px auto;
+  }
+}
+@media (max-width: 520px) {
+  .feedback-library-row {
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 12px;
+  }
+  .feedback-library-row .feedback-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin-top: 2px;
+  }
+  .feedback-library-row .feedback-copy {
+    grid-column: 2;
+    min-width: 0;
+    padding-top: 0;
+  }
+  .feedback-library-row .feedback-copy b {
+    display: block;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+  .feedback-library-row .feedback-copy span {
+    display: block;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  .feedback-row-actions {
+    grid-column: 2;
+    margin: 1px 0 0;
+    justify-content: flex-start;
+    gap: 7px;
+  }
+  .feedback-row-actions .status-badge { margin-right: auto; }
+  .feedback-row .button {
+    width: auto;
+    height: auto;
+    min-height: 34px;
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+  .feedback-library-row .button {
+    display: inline-flex;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+    font-size: 0;
+  }
+  .feedback-library-row .button svg { width: 14px; height: 14px; flex: 0 0 auto; }
+}
