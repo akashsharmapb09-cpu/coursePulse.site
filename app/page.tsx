@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PublicFooter, PublicHeader } from '@/components/public-site';
 import { ArrowRight, BarChart3, BookOpen, CheckCircle2, MessageSquareText, ShieldCheck } from 'lucide-react';
+import { ProductWalkthrough } from '@/components/product-walkthrough';
 
 export const metadata = {
   title: 'CoursePulse | College course feedback',
@@ -85,6 +86,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <ProductWalkthrough />
 
         <section className="cp-how" id="how-it-works" aria-labelledby="cp-how-title">
           <div className="cp-section-inner">
