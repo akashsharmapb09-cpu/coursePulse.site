@@ -38,7 +38,7 @@ export default function Home() {
           <div className="cp-hero-inner">
             <div className="cp-hero-copy">
               <h1 id="cp-hero-title">Course feedback for the courses <span>you take.</span></h1>
-              <p>Students submit feedback for published courses linked to their enrolment. Teachers manage forms and review aggregate reports for their assigned courses.</p>
+              <p>Students register with a full name, a unique username, a programme such as B.Tech or B.Com, and a password. They submit feedback for published courses linked to their enrolment; Teachers manage forms and review aggregate reports for assigned courses.</p>
               <div className="cp-hero-actions">
                 <Link href="/signup" className="cp-button cp-button-primary">Create student account <ArrowRight size={17} aria-hidden="true" /></Link>
                 <Link href="/login" className="cp-button cp-button-secondary">Student / Teacher sign in</Link>

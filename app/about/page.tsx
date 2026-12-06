@@ -16,7 +16,7 @@ export default function AboutPage() {
     </section>
     <section>
       <h2>What teachers use it for</h2>
-      <p>Teachers receive access separately from Student registration. They manage the courses assigned to them, create feedback forms, organise questions and deadlines, and review aggregate course reports. Reports can be filtered, compared and exported when the available response count meets the reporting threshold.</p>
+      <p>Teacher access is provided through invitation. Teachers sign in separately from Student accounts, manage the courses assigned to them, create feedback forms, organise questions and deadlines, and review aggregate course reports. Reports can be filtered, compared and exported when the available response count meets the reporting threshold.</p>
     </section>
     <section>
       <h2>How feedback is handled</h2>
